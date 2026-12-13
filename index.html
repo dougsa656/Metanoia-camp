@@ -203,7 +203,7 @@ function renderPix(el, st) {
   const img = document.createElement('img'); img.src = 'qr-pix-metanoia-camp.jpg'; img.alt = 'QR Code Pix'; el.appendChild(img);
   const cap = document.createElement('p'); cap.className = 'cap';
   cap.textContent = 'Escaneie o QR Code e digite o valor acima. Pague com o seu nome e envie o comprovante ao organizador.';
-  el.appendChild(cap);
+  const kl = document.createElement('p'); kl.className = 'cap'; kl.textContent = 'Chave Pix (CPF): 08546778957'; el.appendChild(kl); const b = document.createElement('button'); b.type = 'button'; b.className = 'btn alt'; b.textContent = 'Copiar chave Pix'; b.onclick = () => { const ok = () => { b.textContent = 'Copiado!'; setTimeout(() => { b.textContent = 'Copiar chave Pix'; }, 2000); }; const fb = () => { const t = document.createElement('textarea'); t.value = '08546778957'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch(e) {} t.remove(); }; try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText('08546778957').then(ok, fb); else fb(); } catch(e) { fb(); } }; el.appendChild(b); el.appendChild(cap);
 
   el.classList.remove('hid');
 }
